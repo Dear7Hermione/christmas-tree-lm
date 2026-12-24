@@ -187,7 +187,3 @@ html:fullscreen #photo-dialog :is(.photo-caption,.photo-nav,#close-photo){displa
 
 /* Photo feature disabled: keep legacy DOM hooks inert while preserving the rest of the scene. */
 .upload-button,#photos,#photo-status,#photo-pick-hint,#photo-dialog,#photo-shortcuts,#photo-order-settings,#lighting-controls label[for="fx-photo-count"],#fx-photo-count,.lighting-toggles label:has(input[name="photoLight"]){display:none!important}
-
-
-/* Aurora is rendered as a world-space Three.js object in app.bundle.js. */
-.topbar,.intro,.scene-caption,.shape-dock,footer{z-index:2}
