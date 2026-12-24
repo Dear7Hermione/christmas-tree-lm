@@ -187,3 +187,36 @@ html:fullscreen #photo-dialog :is(.photo-caption,.photo-nav,#close-photo){displa
 
 /* Photo feature disabled: keep legacy DOM hooks inert while preserving the rest of the scene. */
 .upload-button,#photos,#photo-status,#photo-pick-hint,#photo-dialog,#photo-shortcuts,#photo-order-settings,#lighting-controls label[for="fx-photo-count"],#fx-photo-count,.lighting-toggles label:has(input[name="photoLight"]){display:none!important}
+
+
+/* Slow, soft aurora in the sky; isolated from the scene's geometry and controls. */
+#scene::after{
+ content:"";
+ position:absolute;
+ inset:-12% -8% 4%;
+ z-index:1;
+ pointer-events:none;
+ opacity:.34;
+ mix-blend-mode:screen;
+ background:
+  radial-gradient(ellipse 48% 17% at 18% 18%,rgba(91,236,211,.55),transparent 72%),
+  radial-gradient(ellipse 42% 19% at 72% 12%,rgba(94,158,255,.48),transparent 73%),
+  radial-gradient(ellipse 38% 16% at 88% 39%,rgba(179,130,255,.30),transparent 72%),
+  radial-gradient(ellipse 50% 18% at 35% 43%,rgba(78,218,190,.34),transparent 75%),
+  radial-gradient(ellipse 46% 18% at 8% 58%,rgba(91,151,255,.26),transparent 74%);
+ background-size:150% 150%;
+ background-position:0% 0%;
+ filter:blur(24px) saturate(1.18);
+ transform:translate3d(0,0,0);
+ animation:lm-aurora-drift 26s ease-in-out infinite alternate;
+ -webkit-mask-image:radial-gradient(ellipse 34% 61% at 55% 55%,transparent 48%,rgba(0,0,0,.15) 68%,#000 100%);
+ mask-image:radial-gradient(ellipse 34% 61% at 55% 55%,transparent 48%,rgba(0,0,0,.15) 68%,#000 100%);
+}
+@keyframes lm-aurora-drift{
+ 0%{background-position:0% 0%;transform:translate3d(-1.5%,0,0) scale(1)}
+ 50%{background-position:55% 45%;transform:translate3d(1.2%,1%,0) scale(1.035)}
+ 100%{background-position:100% 70%;transform:translate3d(-.5%,1.8%,0) scale(1.015)}
+}
+@media(prefers-reduced-motion:reduce){
+ #scene::after{animation:none}
+}
