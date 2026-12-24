@@ -23,14 +23,65 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Download MediaPipe runtime and hand model
+        shell: bash
+        run: |
+          set -euo pipefail
+          MP_VERSION="1.2.3"
+          TMP_DIR="$(mktemp -d)"
+          mkdir -p vendor/mediapipe/wasm models public/models
+
+          curl -fL --retry 3 \
+            "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-${MP_VERSION}.tgz" \
+            -o "$TMP_DIR/tasks-vision.tgz"
+          tar -xzf "$TMP_DIR/tasks-vision.tgz" -C "$TMP_DIR" \
+            package/vision_bundle.mjs \
+            package/wasm/vision_wasm_internal.js \
+            package/wasm/vision_wasm_internal.wasm \
+            package/wasm/vision_wasm_module_internal.js \
+            package/wasm/vision_wasm_module_internal.wasm
+
+          cp "$TMP_DIR/package/vision_bundle.mjs" vendor/mediapipe/
+          cp "$TMP_DIR/package/wasm/"* vendor/mediapipe/wasm/
+
+          MODEL_URLS=(
+            "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
+            "https://hf-mirror.com/litert-community/MediaPipe-HandLandmarker-Full/resolve/main/hand_landmarker.task"
+            "https://hf-mirror.com/ipsilondev/mediapipe-hand-landmarker/resolve/main/hand_landmarker.task"
+          )
+          MODEL_OK=0
+          for url in "${MODEL_URLS[@]}"; do
+            if curl -fL --retry 2 "$url" -o "$TMP_DIR/hand_landmarker.task"; then
+              if [ "$(wc -c < "$TMP_DIR/hand_landmarker.task")" -ge 1000000 ]; then
+                MODEL_OK=1
+                break
+              fi
+            fi
+          done
+          if [ "$MODEL_OK" -ne 1 ]; then
+            echo "Could not download a valid hand_landmarker.task model" >&2
+            exit 1
+          fi
+          cp "$TMP_DIR/hand_landmarker.task" models/hand_landmarker.task
+          cp "$TMP_DIR/hand_landmarker.task" public/models/hand_landmarker.task
+
+          test -s vendor/mediapipe/vision_bundle.mjs
+          test -s vendor/mediapipe/wasm/vision_wasm_internal.wasm
+          test -s vendor/mediapipe/wasm/vision_wasm_module_internal.wasm
+          echo "MediaPipe runtime and hand model are ready."
+          rm -rf "$TMP_DIR"
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
