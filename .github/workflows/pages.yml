@@ -85,3 +85,22 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify deployed MediaPipe assets
+        shell: bash
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          for asset in \
+            vendor/mediapipe/vision_bundle.mjs \
+            vendor/mediapipe/wasm/vision_wasm_internal.js \
+            vendor/mediapipe/wasm/vision_wasm_internal.wasm \
+            vendor/mediapipe/wasm/vision_wasm_module_internal.js \
+            vendor/mediapipe/wasm/vision_wasm_module_internal.wasm \
+            models/hand_landmarker.task \
+            public/models/hand_landmarker.task; do
+            echo "Checking ${PAGE_URL}${asset}"
+            curl -fLsS --retry 5 --retry-delay 2 "${PAGE_URL}${asset}" -o /dev/null
+          done
+          echo "All deployed MediaPipe assets are reachable."
