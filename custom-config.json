@@ -2,8 +2,9 @@
   "theme": "ice",
   "defaultShape": "tree",
   "lighting": {
-    "photoCount": 7
+    "photoCount": 0,
+    "photoLight": false
   },
   "photos": [],
-  "configVersion": "lm-ice-mobile-2026"
+  "configVersion": "lm-no-photos-20261224"
 }
