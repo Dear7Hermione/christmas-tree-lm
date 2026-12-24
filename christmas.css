@@ -220,3 +220,6 @@ html:fullscreen #photo-dialog :is(.photo-caption,.photo-nav,#close-photo){displa
 @media(prefers-reduced-motion:reduce){
  #scene::after{animation:none}
 }
+
+/* Keep existing interface elements visually above the aurora overlay. */
+.topbar,.intro,.scene-caption,.shape-dock,footer{z-index:2}
