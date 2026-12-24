@@ -189,43 +189,5 @@ html:fullscreen #photo-dialog :is(.photo-caption,.photo-nav,#close-photo){displa
 .upload-button,#photos,#photo-status,#photo-pick-hint,#photo-dialog,#photo-shortcuts,#photo-order-settings,#lighting-controls label[for="fx-photo-count"],#fx-photo-count,.lighting-toggles label:has(input[name="photoLight"]){display:none!important}
 
 
-/* Aurora belongs in the open sky above the Christmas tree — never around the tree. */
-#scene::after{
- content:"";
- position:absolute;
- top:0;
- left:12%;
- width:76%;
- height:30vh;
- z-index:1;
- pointer-events:none;
- opacity:.82;
- mix-blend-mode:screen;
- background:
-  radial-gradient(ellipse 58% 42% at 50% 0%,rgba(55,255,203,.46),transparent 76%),
-  radial-gradient(ellipse 42% 58% at 27% 18%,rgba(49,224,177,.58),transparent 72%),
-  radial-gradient(ellipse 44% 56% at 72% 12%,rgba(71,166,255,.55),transparent 73%),
-  linear-gradient(176deg,transparent 4%,rgba(75,255,213,.10) 20%,rgba(70,255,205,.34) 31%,rgba(83,181,255,.24) 42%,transparent 62%),
-  linear-gradient(188deg,transparent 12%,rgba(69,210,190,.08) 29%,rgba(106,153,255,.24) 43%,transparent 66%);
- background-size:150% 180%;
- background-position:0% 0%;
- filter:blur(13px) saturate(1.55) brightness(1.18);
- transform:translate3d(0,0,0);
- -webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.92) 48%,transparent 100%);
- mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.92) 48%,transparent 100%);
- animation:lm-aurora-sky 22s ease-in-out infinite alternate;
-}
-@keyframes lm-aurora-sky{
- 0%{background-position:0% 0%;transform:translate3d(-1.5%,0,0) scaleX(1)}
- 50%{background-position:48% 42%;transform:translate3d(1.5%,1%,0) scaleX(1.035)}
- 100%{background-position:100% 75%;transform:translate3d(-.5%,0,0) scaleX(1.015)}
-}
-@media(max-width:760px){
- #scene::after{left:4%;width:92%;height:25vh;opacity:.72}
-}
-@media(prefers-reduced-motion:reduce){
- #scene::after{animation:none}
-}
-
-/* Keep existing interface elements visually above the aurora layer. */
+/* Aurora is rendered as a world-space Three.js object in app.bundle.js. */
 .topbar,.intro,.scene-caption,.shape-dock,footer{z-index:2}
